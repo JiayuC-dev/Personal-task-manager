@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import heroImg from './assets/hero.png'
 import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
@@ -7,13 +7,19 @@ import './App.css'
 
 
 function App() {
-  const [task, setTask] = useState([
-    {
-      id: 1,
-      title: "Study React",
-      completed: false
-    }
-    ]);
+  const [task, setTask] = useState(() => {
+  const savedTasks = localStorage.getItem("tasks");
+
+  return savedTasks
+    ? JSON.parse(savedTasks)
+    : [
+        {
+          id: 1,
+          title: "Study React",
+          completed: false
+        }
+      ];
+});
 
   const [input, setInput] = useState("")
   
@@ -32,6 +38,12 @@ function App() {
 
   }));
 }
+
+useEffect(() => {
+  localStorage.setItem("tasks", JSON.stringify(task));
+}, [task]);
+
+
   return (
     <div>
 
